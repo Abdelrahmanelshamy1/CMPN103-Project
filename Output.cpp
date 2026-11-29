@@ -188,7 +188,14 @@ void Output::CreateDesignModeToolBar() const
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
 
 	///TODO: Prepare images for each menu item and add it to the list
-
+	MenuItemImages[ITM_SELECT_CARD] = "images\\Menu_Select.jpg";
+	MenuItemImages[ITM_COPY_CARD] = "images\\Menu_Copy.jpg";
+	MenuItemImages[ITM_PASTE_CARD] = "images\\Menu_Paste.jpg";
+	MenuItemImages[ITM_DELETE_CARD] = "images\\Menu_Delete.jpg";
+	MenuItemImages[ITM_MOVE_CARD] = "images\\Menu_Move.jpg";
+	MenuItemImages[ITM_SHUFFLE_CARD] = "images\\Menu_Shuffle.jpg";
+	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_SaveGrid.jpg";
+	MenuItemImages[ITM_OPEN_GRID] = "images\\Menu_OpenGrid.jpg";
 
 
 	// Draw menu item one image at a time
