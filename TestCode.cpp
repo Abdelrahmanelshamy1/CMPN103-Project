@@ -142,11 +142,10 @@ int main()
 	// 1- Call function GetCellClicked
 	// 2- Print on the status bar the vCell and hCell of the clicked cell
 	// 3- Repeat Step 1 and 2 five times
-	for (int i = 0; i < 5; i++)
+	for (int i = 0;i < 5;i++)
 	{
 		CellPosition cellPos = pIn->GetCellClicked();
-		pOut->PrintMessage("vCell = " + to_string(cellPos.VCell()) +
-			" , hCell = " + to_string(cellPos.HCell()));
+		pOut->PrintMessage("vCell = " + to_string(cellPos.VCell()) + " , hCell = " + to_string(cellPos.HCell()));
 	}
 
 
@@ -171,8 +170,6 @@ int main()
 	pOut->PrintMessage("You Entered: " + str);
 	pIn->GetPointClicked(x, y);
 
-
-
 	pOut->PrintMessage("FINISHED - (GetString) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
@@ -196,19 +193,17 @@ int main()
 	// 4- Call GetPointClicked()
 	// 5- Repeat the above steps FIVE TIMES
 	// 6- Repeat all the above steps to test SetHCell() function instead with the needed modifications
-	// Part A: vCell
-	for (int i = 0; i < 5; i++)
+	//Part A
+	for (int i = 0;i < 5;i++)
 	{
-		pOut->PrintMessage("Enter a vCell (0 to 8):");
+		pOut->PrintMessage("Enter a vCell ( 0 to 8):");
 		int v = pIn->GetInteger(pOut);
-
 		cellpos_1.SetVCell(v);
-
 		pOut->PrintMessage("Now the vCell = " + to_string(cellpos_1.VCell()));
 		pIn->GetPointClicked(x, y);
 	}
-	// Part B: hCell
-	for (int i = 0; i < 5; i++)
+	//Part B
+	for (int i = 0;i < 5;i++)
 	{
 		pOut->PrintMessage("Enter an hCell (0 to 10):");
 		int h = pIn->GetInteger(pOut);
@@ -216,12 +211,6 @@ int main()
 		pOut->PrintMessage("Now the hCell = " + to_string(cellpos_1.HCell()));
 		pIn->GetPointClicked(x, y);
 	}
-	
-	pOut->PrintMessage("FINISHED - (Setters with Validation) Test, Click to continue");
-	pIn->GetPointClicked(x,y);	//Wait for any click
-
-	pOut->PrintMessage("4.2- (GetCellNumFromPosition) Test, Click to continue");
-	pIn->GetPointClicked(x,y);	//Wait for any click
 
 	/// TODO:
 	// 1- Read from user two integers representing vCell and hCell
@@ -229,11 +218,11 @@ int main()
 	// 3- Use the function GetCellNum() to get the corresponding Cell Number (it used function : GetCellNumFromPosition() inside it)
 	// 4- Print the Cell Number on the status bar
 	// 5- Repeat the above steps Five TIMES
-	for (int i = 0; i < 5; i++)
+	for (int i = 0;i < 5;i++)
 	{
-		pOut->PrintMessage("Enter a vCell:");
+		pOut->PrintMessage("Enter a vCell");
 		int v = pIn->GetInteger(pOut);
-		pOut->PrintMessage("Enter an hCell:");
+		pOut->PrintMessage("Enter a hCell");
 		int h = pIn->GetInteger(pOut);
 		CellPosition cellPos(v, h);
 		int cellNum = cellPos.GetCellNum();
@@ -253,13 +242,12 @@ int main()
 	//   --> it uses the function : GetCellPositionFromNum () inside it
 	// 4- Print the Cell vCell and hCell on the status bar
 	// 5- Repeat the above steps Five TIMES
-	for (int i = 0; i < 5; i++)
+	for (int i = 0;i < 5;i++)
 	{
-		pOut->PrintMessage("Enter a cell number:");
+		pOut->PrintMessage("Enter a cell number");
 		int num = pIn->GetInteger(pOut);
 		CellPosition cellPos(num);
-		pOut->PrintMessage("vCell = " + to_string(cellPos.VCell()) +
-			" , hCell = " + to_string(cellPos.HCell()));
+		pOut->PrintMessage("vCell = " + to_string(cellPos.VCell()) + " , hCell = " + to_string(cellPos.HCell()));
 		pIn->GetPointClicked(x, y);
 	}
 
@@ -287,7 +275,7 @@ int main()
 			pOut->PrintMessage("Action: ADD_CARD , Click anywhere");
 			break;
 
-		case EXIT:				
+		case EXIT:
 			break;
 
 		case TO_PLAY_MODE:
@@ -303,34 +291,27 @@ int main()
 
 			///TODO:  ADD Cases similarly for ALL the remaining actions of DESIGN Mode
 		case SELECT_CARD:
+			pOut->PrintMessage("Action: SELECT_CARD , Click anywhere");
+			break;
+		case COPY_CARD:
 			pOut->PrintMessage("Action: COPY_CARD , Click anywhere");
 			break;
-		
-		case COPY_CARD:                                                                                        
-			pOut->PrintMessage("Action: COPY_CARD , Click anywhere");
+		case PASTE_CARD:
+			pOut->PrintMessage("Action: PASTE_CARD, Click anywhere");
 			break;
-
-		case PASTE_CARD:                                                                                       
-			pOut->PrintMessage("Action: PASTE_CARD , Click anywhere");
-			break;
-
-		case DELETE_CARD:                                                                                    
+		case DELETE_CARD:
 			pOut->PrintMessage("Action: DELETE_CARD , Click anywhere");
 			break;
-
-		case MOVE_CARD:                                                                                       
+		case MOVE_CARD:
 			pOut->PrintMessage("Action: MOVE_CARD , Click anywhere");
 			break;
-
-		case SHUFFLE_CARD:                                                                                     
+		case SHUFFLE_CARD:
 			pOut->PrintMessage("Action: SHUFFLE_CARD , Click anywhere");
 			break;
-
-		case SAVE_GRID:                                                                                      
+		case SAVE_GRID:
 			pOut->PrintMessage("Action: SAVE_GRID , Click anywhere");
 			break;
-
-		case OPEN_GRID:                                                                                        
+		case OPEN_GRID:
 			pOut->PrintMessage("Action: OPEN_GRID , Click anywhere");
 			break;
 
@@ -347,37 +328,31 @@ int main()
 
 			///TODO:  ADD Cases similarly for ALL the remaining actions of PLAY Mode
 
-		case INPUT_DICE_VALUE:                                                                                
+		case INPUT_DICE_VALUE:
 			pOut->PrintMessage("Action: INPUT_DICE_VALUE , Click anywhere");
 			break;
-
-		case NEW_GAME:                                                                                        
-			pOut->PrintMessage("Action: NEW_GAME , Click anywhere");
+		case NEW_GAME:
+			pOut->PrintMessage("Action: NEW_GAME, Click anywhere");
 			break;
-
-		case GRID_AREA:                                                                                      
-			pOut->PrintMessage("Action: a click on the Grid area , Click anywhere");
+		case GRID_AREA:
+			pOut->PrintMessage("Action:a click on the Grid area , Click anywhere");
 			break;
-
-		case STATUS:                                                                                          
-			pOut->PrintMessage("Action: a click on the Status Bar , Click anywhere");
+		case STATUS:
+			pOut->PrintMessage("Action:a click on the Status bar , Click anywhere");
 			break;
-
-		case EMPTY:                                                                                           
-			pOut->PrintMessage("Action: a click on an Empty area in the Toolbar , Click anywhere");
+		case EMPTY:
+			pOut->PrintMessage("Action: a click on and Empty area in the Toolbar , Click anywhere");
 			break;
 		}
-	}while(ActType != EXIT);
+	} while (ActType != EXIT);
 
 
-	/// Exiting
-	pOut->PrintMessage("Action: EXIT, test is finished, click anywhere to exit");
-	pIn->GetPointClicked(x,y);
+		/// Exiting
+		pOut->PrintMessage("Action: EXIT, test is finished, click anywhere to exit");
+		pIn->GetPointClicked(x, y);
 
 
-	delete pIn;
-	delete pOut;	
-	return 0;
-}
-
-
+		delete pIn;
+		delete pOut;
+		return 0;
+	}
