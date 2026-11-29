@@ -6,14 +6,14 @@
 //								General Functions									    //
 //======================================================================================//
 
-Input::Input(window* pW) 
+Input::Input(window* pW)
 {
 	pWind = pW; // point to the passed window
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////// 
 
-void Input::GetPointClicked(int &x, int &y) const
+void Input::GetPointClicked(int& x, int& y) const
 {
 	pWind->WaitMouseClick(x, y); // Note: x and y of WaitMouseClick are sent by reference
 }
@@ -60,16 +60,16 @@ int Input::GetInteger(Output* pO) const
 //======================================================================================//
 
 ActionType Input::GetUserAction() const
-{	
+{
 	int x = -1, y = -1;
-	GetPointClicked(x, y); 
+	GetPointClicked(x, y);
 
 	//  ============ GUI in the Design mode ============
 	if (UI.InterfaceMode == MODE_DESIGN)
 	{
 		// [1] If user clicks on the Toolbar
 		if (y >= 0 && y < UI.ToolBarHeight)
-		{	
+		{
 			// Check which Menu item was clicked
 			// ==> This assumes that menu items are lined up horizontally <==
 
@@ -90,11 +90,11 @@ ActionType Input::GetUserAction() const
 			case ITM_SAVE_GRID: return SAVE_GRID;
 			case ITM_OPEN_GRID: return OPEN_GRID;
 			case ITM_EXIT: return EXIT;
-			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;			
+			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;
 			case DESIGN_ITM_COUNT: return;
 
 				//  case DESIGN_ITM_COUNT: return ; 
-			///TODO: Add cases for the other items of Design Mode
+		    ///TODO: Add cases for the other items of Design Mode
 
 
 
@@ -106,7 +106,7 @@ ActionType Input::GetUserAction() const
 		// [2] User clicks on the grid area
 		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
 		{
-			return GRID_AREA;	
+			return GRID_AREA;
 		}
 
 		// [3] User clicks on the status bar
@@ -114,7 +114,7 @@ ActionType Input::GetUserAction() const
 	}
 
 	// ============ GUI in the Play mode ============
-	else	
+	else
 	{
 		///TODO:
 		// perform checks similar to Design mode checks above for the Play Mode
@@ -145,7 +145,7 @@ ActionType Input::GetUserAction() const
 
 
 
-	}	
+	}
 
 }
 
@@ -164,7 +164,7 @@ CellPosition Input::GetCellClicked() const
 		{
 			///TODO: SetHCell and SetVCell of the object cellPost appropriately
 			//       using the coordinates x, y and the appropriate variables of the UI_Info Object (UI)
-			
+
 			cellPos.SetHCell(x / UI.CellWidth); // Set the HCell of the cell position by dividing x coord of the point clicked by the cell width (integer division)
 			cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight); // Set the VCell of the cell position by dividing (y coord of the point clicked - toolbar height) by the cell height (integer division)
 
