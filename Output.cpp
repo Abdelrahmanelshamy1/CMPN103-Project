@@ -225,7 +225,9 @@ void Output::CreatePlayModeToolBar() const
 	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
 
 	///TODO: Prepare images for each menu item and add it to the list
-
+	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\Menu_InputDice.jpg";
+	MenuItemImages[ITM_NEW_GAME] = "images\\Menu_NewGame.jpg";
+	MenuItemImages[ITM_EXIT_PLAY] = "images\\Menu_Exit.jpg";
 
 
 	// Draw menu item one image at a time
