@@ -93,7 +93,7 @@ int Output::GetCellStartX(const CellPosition & cellPos) const
 	
 	// Hint: use HCell of the passed cellPos and UI.CellWidth
 
-	return 0; // this line should be changed with your implementation
+	return cellPos.HCell() * UI.CellWidth; // this line should be changed with your implementation
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -104,7 +104,7 @@ int Output::GetCellStartY(const CellPosition & cellPos) const
 
 	// Hint: use VCell of the passed cellPos, UI.CellHeight, and UI.ToolBarHeight
 
-	return 0; // this line should be changed with your implementation
+	return cellPos.VCell() * UI.CellHeight + UI.ToolBarHeight; // this line should be changed with your implementation
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -124,7 +124,7 @@ void Output::DrawCardCode(const CellPosition & cellPos, string cardCode) const
 	pWind->SetFont(UI.CardCodeFont, BOLD , BY_NAME, "Comic Sans MS");  
 	
 	///TODO: Draw the string of cardCode in the location (x,y) - one line of code
-	
+	pWind->DrawString(x, y, cardCode);
 
 
 }
@@ -253,7 +253,7 @@ void Output::PrintMessage(string msg) const	//Prints a message on status bar
 void Output::PrintPlayersInfo(string info)
 {
 	///TODO: Clear what was written on the toolbar
-
+	CreatePlayModeToolBar();
 	// Hint: call the output function that clears the play mode toolbar
 
 	// Set the pen and font before drawing the string on the window
@@ -263,7 +263,7 @@ void Output::PrintPlayersInfo(string info)
 	int w=0, h=0;
 
 	///TODO: Calculate the Width and Height of the string if drawn using the current font 
-	
+	pWind->GetStringSize(w, h, info);
 	// Hint: (Use GetStringSize() window function on variable: info) 
 	//        to set the "w" and "h" variables with its width and height
 	
@@ -276,7 +276,7 @@ void Output::PrintPlayersInfo(string info)
 
 	///TODO: Draw the string "info" in the specified location (x, y)
 
-
+	pWind->DrawString(x, y, info);
 
 }
 
@@ -284,7 +284,7 @@ void Output::PrintPlayersInfo(string info)
 //			         			Game Drawing Functions   								//
 //======================================================================================//
 
-void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highlighted) const
+void Output::DrawCell(const CellPosition& cellPos, string cardCode, bool highlighted) const
 {
 	// Get the Cell Number (from 1 to NumVerticalCells*NumHorizontalCells) and the X & Y of its upper left corner
 	int cellNum = cellPos.GetCellNum();
@@ -299,7 +299,7 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 		pWind->SetPen(UI.GridLineColor, 1);
 	else
 		pWind->SetPen(UI.GridHighlightColor, 1);
-		
+
 
 	// 1.2. SetBrush() sets the cell background based on card existance and type
 
@@ -307,15 +307,17 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 		pWind->SetBrush(UI.CellColor_NoCard);
 
 	///TODO: in the next line, or || the other chess card codes: "QUN", etc.
-	else if (cardCode == "KNG") 
-		; ///TODO: set brush with UI.CellColor_HasChessCard
-
+	else if (cardCode == "KNG" || cardCode == "QUN" || cardCode == "ROK" || cardCode == "NYT")
+		pWind->SetBrush(UI.CellColor_HasChessCard); ///TODO: set brush with UI.CellColor_HasChessCard
 	else // means if a normal card
-		; ///TODO: set brush with UI.CellColor_HasNormCard
+		pWind->SetBrush(UI.CellColor_HasNormCard); ///TODO: set brush with UI.CellColor_HasNormCard
 
 
 	///TODO: Draw the Cell Rectangle using the appropriate coordinates
-	
+	int cellEndX = cellStartX + UI.CellWidth;
+	int cellEndY = cellStartY + UI.CellHeight;
+
+	pWind->DrawRectangle(cellStartX, cellStartY, cellEndX, cellEndY);
 	// Hint: Calculate the coordinates using: cellStartX, cellStartY, UI.CellWidth, UI.CellHeight
 	
 
@@ -328,7 +330,7 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 	int w=0, h=0;
 
 	///TODO: Get the Width and Height of the Cell Number if written using the current font 
-	
+	pWind->GetIntegerSize(w, h, cellNum);
 	// Hint: (Use GetIntegerSize() window function on variable: cellNum) 
 	//        to set the "w" and "h" variables with its width and height
 
@@ -341,7 +343,7 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 												   // ( - w ) because y is for the start point of cell num (num's upper corner)
 	
 	///TODO: Draw the Integer cellNum in the x and y location
-
+	pWind->DrawInteger(x, y, cellNum);
 	
 
 	// ----- 3- Draw card code (if any) -----
