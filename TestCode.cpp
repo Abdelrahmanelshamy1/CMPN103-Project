@@ -123,6 +123,9 @@ int main()
 	// 2- Print it in the status bar in this format:   You Entered: 116
 	//    (assuming the entered number is 116)
 	// 3- Call GetPointClicked() function
+	int num = pIn->GetInteger(pOut);
+	pOut->PrintMessage("You Entered: " + to_string(num));
+	pIn->GetPointClicked(x, y);
 
 
 
@@ -139,6 +142,12 @@ int main()
 	// 1- Call function GetCellClicked
 	// 2- Print on the status bar the vCell and hCell of the clicked cell
 	// 3- Repeat Step 1 and 2 five times
+	for (int i = 0; i < 5; i++)
+	{
+		CellPosition cellPos = pIn->GetCellClicked();
+		pOut->PrintMessage("vCell = " + to_string(cellPos.VCell()) +
+			" , hCell = " + to_string(cellPos.HCell()));
+	}
 
 
 
@@ -157,6 +166,10 @@ int main()
 	// 2- After reading the string clear the status bar
 	// 3- print on the status bar "You Entered: " then print the string
 	// NOTE: GetString() is already implemented. It is just required from you to call it
+	string str = pIn->GetString(pOut);
+	pOut->ClearStatusBar();
+	pOut->PrintMessage("You Entered: " + str);
+	pIn->GetPointClicked(x, y);
 
 
 
