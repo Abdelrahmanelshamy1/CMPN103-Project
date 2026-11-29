@@ -297,10 +297,42 @@ int main()
 
 			pOut->PrintMessage("Action: TO_PLAY_MODE , Click anywhere");
 			pOut->CreatePlayModeToolBar();
+			pOut->PrintPlayersInfo("Current Player: P0 | P0(100,3), P1(100,3), P2(100,3), P3(100,3)");
 			break;
 
 
 			///TODO:  ADD Cases similarly for ALL the remaining actions of DESIGN Mode
+		case SELECT_CARD:
+			pOut->PrintMessage("Action: COPY_CARD , Click anywhere");
+			break;
+		
+		case COPY_CARD:                                                                                        
+			pOut->PrintMessage("Action: COPY_CARD , Click anywhere");
+			break;
+
+		case PASTE_CARD:                                                                                       
+			pOut->PrintMessage("Action: PASTE_CARD , Click anywhere");
+			break;
+
+		case DELETE_CARD:                                                                                    
+			pOut->PrintMessage("Action: DELETE_CARD , Click anywhere");
+			break;
+
+		case MOVE_CARD:                                                                                       
+			pOut->PrintMessage("Action: MOVE_CARD , Click anywhere");
+			break;
+
+		case SHUFFLE_CARD:                                                                                     
+			pOut->PrintMessage("Action: SHUFFLE_CARD , Click anywhere");
+			break;
+
+		case SAVE_GRID:                                                                                      
+			pOut->PrintMessage("Action: SAVE_GRID , Click anywhere");
+			break;
+
+		case OPEN_GRID:                                                                                        
+			pOut->PrintMessage("Action: OPEN_GRID , Click anywhere");
+			break;
 
 
 		case ROLL_DICE:
@@ -315,6 +347,25 @@ int main()
 
 			///TODO:  ADD Cases similarly for ALL the remaining actions of PLAY Mode
 
+		case INPUT_DICE_VALUE:                                                                                
+			pOut->PrintMessage("Action: INPUT_DICE_VALUE , Click anywhere");
+			break;
+
+		case NEW_GAME:                                                                                        
+			pOut->PrintMessage("Action: NEW_GAME , Click anywhere");
+			break;
+
+		case GRID_AREA:                                                                                      
+			pOut->PrintMessage("Action: a click on the Grid area , Click anywhere");
+			break;
+
+		case STATUS:                                                                                          
+			pOut->PrintMessage("Action: a click on the Status Bar , Click anywhere");
+			break;
+
+		case EMPTY:                                                                                           
+			pOut->PrintMessage("Action: a click on an Empty area in the Toolbar , Click anywhere");
+			break;
 		}
 	}while(ActType != EXIT);
 
