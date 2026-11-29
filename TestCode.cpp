@@ -196,7 +196,27 @@ int main()
 	// 4- Call GetPointClicked()
 	// 5- Repeat the above steps FIVE TIMES
 	// 6- Repeat all the above steps to test SetHCell() function instead with the needed modifications
+	// Part A: vCell
+	for (int i = 0; i < 5; i++)
+	{
+		pOut->PrintMessage("Enter a vCell (0 to 8):");
+		int v = pIn->GetInteger(pOut);
 
+		cellpos_1.SetVCell(v);
+
+		pOut->PrintMessage("Now the vCell = " + to_string(cellpos_1.VCell()));
+		pIn->GetPointClicked(x, y);
+	}
+	// Part B: hCell
+	for (int i = 0; i < 5; i++)
+	{
+		pOut->PrintMessage("Enter an hCell (0 to 10):");
+		int h = pIn->GetInteger(pOut);
+		cellpos_1.SetHCell(h);
+		pOut->PrintMessage("Now the hCell = " + to_string(cellpos_1.HCell()));
+		pIn->GetPointClicked(x, y);
+	}
+	
 	pOut->PrintMessage("FINISHED - (Setters with Validation) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
@@ -209,6 +229,17 @@ int main()
 	// 3- Use the function GetCellNum() to get the corresponding Cell Number (it used function : GetCellNumFromPosition() inside it)
 	// 4- Print the Cell Number on the status bar
 	// 5- Repeat the above steps Five TIMES
+	for (int i = 0; i < 5; i++)
+	{
+		pOut->PrintMessage("Enter a vCell:");
+		int v = pIn->GetInteger(pOut);
+		pOut->PrintMessage("Enter an hCell:");
+		int h = pIn->GetInteger(pOut);
+		CellPosition cellPos(v, h);
+		int cellNum = cellPos.GetCellNum();
+		pOut->PrintMessage("Cell Number = " + to_string(cellNum));
+		pIn->GetPointClicked(x, y);
+	}
 
 	pOut->PrintMessage("FINISHED - (GetCellNumFromPosition) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
@@ -222,6 +253,15 @@ int main()
 	//   --> it uses the function : GetCellPositionFromNum () inside it
 	// 4- Print the Cell vCell and hCell on the status bar
 	// 5- Repeat the above steps Five TIMES
+	for (int i = 0; i < 5; i++)
+	{
+		pOut->PrintMessage("Enter a cell number:");
+		int num = pIn->GetInteger(pOut);
+		CellPosition cellPos(num);
+		pOut->PrintMessage("vCell = " + to_string(cellPos.VCell()) +
+			" , hCell = " + to_string(cellPos.HCell()));
+		pIn->GetPointClicked(x, y);
+	}
 
 	pOut->PrintMessage("FINISHED - (GetCellPositionFromNum) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
