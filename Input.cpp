@@ -137,7 +137,14 @@ ActionType Input::GetUserAction() const
 			}
 		}
 
-		return TO_DESIGN_MODE;	// just for now ==> This should be updated
+		// [2] User clicks on the grid area
+		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
+		{
+			return GRID_AREA;
+		}
+
+		// [3] User clicks on the status bar
+		return STATUS;
 
 
 
