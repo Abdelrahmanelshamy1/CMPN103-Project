@@ -49,6 +49,11 @@ int main()
 	///TODO: Call Function DrawCell of Class Ouput Multiple Times
 	///       to draw cells in the cell positions declared above
 	///       with their respective card codes:LDR, etc.
+	pOut->DrawCell(card_ldr, "LDR");
+	pOut->DrawCell(card_cel , "CEL");
+	pOut->DrawCell(card_dic , "DIC");
+	pOut->DrawCell(card_kng , "KNG");
+	pOut->DrawCell(card_nyt , "NYT");
 	
 
 	pOut->PrintMessage("Highlighting cell number 1 and 99,  Click to continue");
@@ -57,6 +62,8 @@ int main()
 	
 	///TODO: Call Function DrawCell of Class Ouput Multiple Times
 	///       to highlight cell number 1 and 99: card_dic and card_cel
+	pOut->DrawCell(card_dic , "DIC" , true);
+	pOut->DrawCell(card_cel , "CEL" , true);
 
 
 	pOut->PrintMessage("FINISHED - Drawing (Cells with CARDS) + Highlighted Test,  Click to continue");
@@ -84,6 +91,14 @@ int main()
 	///       playerNum (5) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
 	///       playerNum (-1) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
 	///       Note that some of the above player positions and player numbers are (INVALID) --> for testing the validation conditions
+	pOut->DrawPlayer(player_pos1, 0, UI.PlayerColors[0]);
+	pOut->DrawPlayer(player_pos1, 1, UI.PlayerColors[1]);
+	pOut->DrawPlayer(player_pos1, 2, UI.PlayerColors[2]);
+	pOut->DrawPlayer(player_pos1, 3, UI.PlayerColors[3]);
+	pOut->DrawPlayer(player_pos2, 0, UI.PlayerColors[0]);
+	pOut->DrawPlayer(player_pos3, 1, UI.PlayerColors[1]);
+	pOut->DrawPlayer(player_pos3, 5, UI.PlayerColors[1]);
+	pOut->DrawPlayer(player_pos3, -1, UI.PlayerColors[1]);
 
 
 	pOut->PrintMessage("FINISHED - Drawing (Players) Test,  Click to continue");
