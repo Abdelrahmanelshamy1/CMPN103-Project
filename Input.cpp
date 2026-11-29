@@ -91,7 +91,6 @@ ActionType Input::GetUserAction() const
 			case ITM_OPEN_GRID: return OPEN_GRID;
 			case ITM_EXIT: return EXIT;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;
-			case DESIGN_ITM_COUNT: return;
 
 				//  case DESIGN_ITM_COUNT: return ; 
 		    ///TODO: Add cases for the other items of Design Mode
@@ -132,9 +131,7 @@ ActionType Input::GetUserAction() const
 				case ITM_NEW_GAME: return NEW_GAME;
 				case ITM_SWITCH_TO_DESIGN_MODE: return TO_DESIGN_MODE;
 				case ITM_EXIT_PLAY: return EXIT;
-				case PLAY_ITM_COUNT: return;
 				default: return EMPTY;
-
 
 				}
 			}
