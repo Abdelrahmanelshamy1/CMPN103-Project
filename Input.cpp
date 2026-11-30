@@ -47,10 +47,26 @@ int Input::GetInteger(Output* pO) const
 
 	///TODO: implement the GetInteger function as described in Input.h file 
 	//       using function GetString() defined above and function stoi()
-	pO->PrintMessage("Please enter an integer: ");
-	string s = GetString(pO);
-	int x = stoi(s);
-	return x;
+	while (true) {
+		string s = GetString(pO);
+
+		bool valid = (s.size() > 0 && s.size() <= 9);
+		for (int i = 0; i < (int)s.size(); i++) {
+			if (i == 0 && s[i] == '-' && s.size() > 1) {
+				continue;
+			}
+			if (s[i] < '0' || s[i] > '9') {
+				valid = false;
+			}
+		}
+		if (valid) {
+			return stoi(s);
+		}
+		if (pO) {
+			pO->PrintMessage("Invalid number, please enter an integer:");
+		}
+	}
+
 	// Note: stoi(s) converts string s into its equivalent integer (for example, "55" is converted to 55)
 	 // this line should be changed with your implementation
 }

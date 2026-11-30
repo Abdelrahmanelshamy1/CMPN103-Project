@@ -148,6 +148,7 @@ int main()
 		pOut->PrintMessage("vCell = " + to_string(cellPos.VCell()) + " , hCell = " + to_string(cellPos.HCell()));
 	}
 
+	pIn->GetPointClicked(x, y);
 
 
 	pOut->PrintMessage("FINISHED - (GetCellClicked) Test, Click to continue");
@@ -211,6 +212,12 @@ int main()
 		pOut->PrintMessage("Now the hCell = " + to_string(cellpos_1.HCell()));
 		pIn->GetPointClicked(x, y);
 	}
+
+	pOut->PrintMessage("FINISHED - (Setters with Validation) Test, Click to continue");
+	pIn->GetPointClicked(x, y);	//Wait for any click
+
+	pOut->PrintMessage("4.2- (GetCellNumFromPosition) Test, Click to continue");
+	pIn->GetPointClicked(x, y);	//Wait for any click
 
 	/// TODO:
 	// 1- Read from user two integers representing vCell and hCell
